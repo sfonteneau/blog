@@ -93,3 +93,13 @@ Et c’est justement pour ça que je trouve cette solution sympa.
 Ce n’est pas sophistiqué.
 
 C’est juste simple, léger et efficace.
+
+## Edit — 23 septembre 2026 : une petite amélioration
+
+Un copain m’a fait remarquer qu’on pouvait améliorer le système assez simplement : **signer les URLs individuellement pour chaque utilisateur**.
+
+J’ai donc fait évoluer `generate_xspf` pour générer une playlist propre à chaque utilisateur, avec des URLs signées vérifiées directement par nginx. Les liens vers les vidéos peuvent maintenant avoir une durée de vie courte, tandis que l’URL de la playlist reste stable.
+
+Ça permet notamment de révoquer facilement un utilisateur et d’éviter qu’un lien vers une vidéo reste valide indéfiniment, tout en gardant exactement la même philosophie : **nginx sert les fichiers, VLC fait le reste.**
+
+Le dépôt GitHub de **[generate_xspf](https://github.com/sfonteneau/generate_xspf)** a également été mis à jour avec cette nouvelle version.

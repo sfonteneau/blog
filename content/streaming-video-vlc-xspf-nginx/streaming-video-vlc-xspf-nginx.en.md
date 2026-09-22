@@ -93,3 +93,13 @@ And that is exactly why I like this solution.
 It is not sophisticated.
 
 It is just simple, lightweight and effective.
+
+## Edit — September 23, 2026: a small improvement
+
+A friend pointed out a neat way to improve the setup: **sign the URLs individually for each user**.
+
+So I updated `generate_xspf` to generate a separate playlist for each user, with signed URLs that are validated directly by nginx. Video links can now have a short lifetime, while the playlist URL itself stays stable.
+
+This also makes it easy to revoke a user and prevents a shared video URL from remaining valid forever, while keeping the exact same philosophy: **nginx serves the files, VLC does the rest.**
+
+The **[generate_xspf](https://github.com/sfonteneau/generate_xspf)** GitHub repository has also been updated with this new version.
